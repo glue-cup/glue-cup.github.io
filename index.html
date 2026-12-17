@@ -282,8 +282,8 @@ footer p{color:var(--muted);font-size:13px;margin:8px 0 0}
       </div>
       <div class="match">
         <div class="date">
-          <div class="round">第6回 GLUE CUP</div>
-          <div class="big">12.05<small>2026 · SAT</small></div>
+          <div class="round">第7回 GLUE CUP</div>
+          <div class="big">02.13<small>2027 · SAT</small></div>
         </div>
         <dl>
           <div><dt>VENUE</dt><dd>鳥取市民体育館 エネトピアアリーナ<br>フットサル場<span>〒680-0864 鳥取県鳥取市吉成3-1-1 / 駐車場無料</span><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%A5%E5%8F%96%E5%B8%82%E6%B0%91%E4%BD%93%E8%82%B2%E9%A4%A8%20%E3%82%A8%E3%83%8D%E3%83%88%E3%83%94%E3%82%A2%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google マップで見る</a></dd></div>
@@ -301,7 +301,7 @@ footer p{color:var(--muted);font-size:13px;margin:8px 0 0}
           <a class="sbtn" id="cal-google" href="#" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
             Googleカレンダー</a>
-          <a class="sbtn" id="cal-ics" href="glue-cup-2026-12-05.ics">
+          <a class="sbtn" id="cal-ics" href="glue-cup-2027-02-13.ics">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
             iPhoneカレンダー</a>
           <button type="button" class="sbtn" id="copy-link">
@@ -387,7 +387,7 @@ footer p{color:var(--muted);font-size:13px;margin:8px 0 0}
 </footer>
 
 <div class="dock" role="region" aria-label="エントリー">
-  <div class="info">次回大会<b>12.05 SAT</b></div>
+  <div class="info">次回大会<b>02.13 SAT</b></div>
   <a class="btn btn-ghost" href="https://www.instagram.com/glue__cup/" target="_blank" rel="noopener" aria-label="Instagram">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
   <a class="btn btn-primary" href="#entry">エントリー</a>
@@ -415,7 +415,7 @@ footer p{color:var(--muted);font-size:13px;margin:8px 0 0}
   /* ===== 更新はここ =====
      FORM_URL : Google フォームの共有リンク
      champs   : 歴代優勝(新しい順)。url に Instagram 投稿のURLを入れると、その投稿が埋め込まれます */
-  var FORM_URL='https://forms.gle/KEn18Jn8Av5vRuMo8';
+  var FORM_URL='';  // 第7回のフォームができたらここに貼る
   var champs=[
     {ed:'#5',when:'',label:'第5回 優勝',url:'https://www.instagram.com/p/DZSMjoAGkr6/'},
     {ed:'#4',when:'',label:'第4回 優勝',url:'https://www.instagram.com/p/DQlz7GjE4Im/'},
@@ -427,15 +427,24 @@ footer p{color:var(--muted);font-size:13px;margin:8px 0 0}
   /* ===================== */
 
   var fl=document.getElementById('form-link');
-  if(FORM_URL){[fl,document.querySelector('.dock .btn-primary')].forEach(function(a){a.href=FORM_URL;a.target='_blank';a.rel='noopener';});}
+  var dockBtn=document.querySelector('.dock .btn-primary');
+  if(FORM_URL){[fl,dockBtn].forEach(function(a){a.href=FORM_URL;a.target='_blank';a.rel='noopener';});}
+  else{
+    // Form not ready: point to Instagram for the entry-open announcement.
+    fl.href='https://www.instagram.com/glue__cup/';fl.target='_blank';fl.rel='noopener';
+    fl.firstChild.textContent='エントリー受付は近日開始。Instagram でお知らせします ';
+    var n=document.createElement('p');n.className='note';n.textContent='※第7回のエントリーフォームは準備中です。受付開始は Instagram(@glue__cup)でお知らせします。';
+    fl.parentNode.parentNode.appendChild(n);
+    dockBtn.textContent='近日受付';
+  }
 
   // Calendar + share. Update these when the next tournament is set.
   var EVENT={
-    title:'第6回 GLUE CUP',
-    start:'20261205T100000', end:'20261205T160000',
+    title:'第7回 GLUE CUP',
+    start:'20270213T100000', end:'20270213T160000',
     place:'鳥取市民体育館 エネトピアアリーナ フットサル場(鳥取県鳥取市吉成3-1-1)',
     details:'10:00 開場・受付開始 / 11:00 キックオフ / 16:00頃 終了予定\n参加費:1チーム ¥6,000(当日現金)\n詳細・エントリー:https://glue-cup.github.io/',
-    lineText:'12/5(土)の GLUE CUP、一緒に出よう!⚽\n会場:エネトピアアリーナ フットサル場\n受付 10:00 / キックオフ 11:00\nhttps://glue-cup.github.io/'
+    lineText:'2/13(土)の GLUE CUP、一緒に出よう!⚽\n会場:エネトピアアリーナ フットサル場\n受付 10:00 / キックオフ 11:00\nhttps://glue-cup.github.io/'
   };
   document.getElementById('cal-google').href='https://calendar.google.com/calendar/render?action=TEMPLATE'+
     '&text='+encodeURIComponent(EVENT.title)+'&dates='+EVENT.start+'/'+EVENT.end+'&ctz=Asia/Tokyo'+
