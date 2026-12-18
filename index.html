@@ -65,7 +65,7 @@ h2,h3{text-wrap:balance;margin:0}
 /* hero: phones get a full-bleed video behind the copy; desktop puts the vertical clip in a framed column */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule);background:var(--ink);color:#fff}
 .court{display:none}
-.hero-in{position:relative;z-index:1;min-height:min(780px,calc(100svh - 64px));display:flex;flex-direction:column;justify-content:flex-end;padding-block:96px 40px}
+.hero-in{min-height:min(780px,calc(100svh - 64px));display:flex;flex-direction:column;justify-content:flex-end;padding-block:96px 40px}
 .hero-media{position:absolute;inset:0;margin:0;z-index:0}
 .hero-copy{position:relative;z-index:1;min-width:0}
 .hero-media video{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block;background:var(--ink)}
@@ -91,25 +91,14 @@ h2,h3{text-wrap:balance;margin:0}
 .hero .btn-ghost:hover{background:#fff;color:var(--ink)}
 @media (min-width:560px){.hero .cta{display:flex;flex-wrap:wrap}}
 @media (min-width:900px){
-  .hero{background:linear-gradient(180deg,#fff 0%,var(--tint) 100%);color:var(--ink)}
-  .court{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .court path,.court circle,.court rect,.court line{fill:none;stroke:var(--line);stroke-width:2.5;opacity:.7}
-  .court .dot{fill:var(--line);stroke:none}
-  .hero-copy{grid-column:1;grid-row:1;min-width:0}
-  .hero-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:center;min-height:0;padding-block:72px 80px}
-  .hero .eyebrow{color:var(--ice-deep)}
-  .mark{color:var(--ink);font-size:clamp(110px,11.5vw,190px)}
-  .tag{font-size:clamp(24px,2.4vw,34px)}
-  .tag em{color:var(--ice-deep)}
-  .hero p.lead{color:var(--muted)}
-  .next-chip{background:#fff;border-color:var(--rule);color:var(--ink)}
-  .hero .btn-primary{background:var(--ink);color:#fff}
-  .hero .btn-primary:hover{background:var(--ice-deep)}
-  .hero .btn-ghost{border-color:var(--ink);color:var(--ink)}
-  .hero .btn-ghost:hover{background:var(--ink);color:#fff}
-  .hero-media{grid-column:2;grid-row:1;position:relative;inset:auto;aspect-ratio:4/5;max-height:640px;width:100%;max-width:460px;justify-self:end;border-radius:10px;box-shadow:18px 18px 0 var(--ice),0 30px 60px rgba(11,34,56,.18)}
-  .hero-media video{border-radius:10px}
-  .hero-media::after{border-radius:10px;background:linear-gradient(180deg,rgba(11,34,56,0) 60%,rgba(11,34,56,.35) 100%)}
+  /* PC: same full-bleed video as phones, copy on the left over a side gradient */
+  .hero-in{min-height:min(820px,calc(100svh - 64px));justify-content:center;padding-block:80px}
+  .hero-copy{max-width:640px}
+  .hero-media video{object-position:50% 50%}
+  .hero-media::after{background:linear-gradient(90deg,rgba(11,34,56,.9) 0%,rgba(11,34,56,.72) 38%,rgba(11,34,56,.25) 75%,rgba(11,34,56,.15) 100%),linear-gradient(0deg,rgba(11,34,56,.5) 0%,rgba(11,34,56,0) 35%)}
+  .hero-media figcaption{top:24px;right:24px}
+  .mark{font-size:clamp(120px,11vw,190px)}
+  .tag{font-size:clamp(24px,2.2vw,32px)}
 }
 
 /* scoreboard strip */
@@ -306,7 +295,7 @@ footer p{color:var(--muted);font-size:13px;margin:8px 0 0}
   </svg>
   <div class="wrap hero-in">
     <figure class="hero-media">
-      <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video>
+      <video id="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       <figcaption><i></i>ON THE COURT</figcaption>
     </figure>
     <div class="hero-copy">
@@ -570,6 +559,9 @@ footer p{color:var(--muted);font-size:13px;margin:8px 0 0}
 
   // Respect reduced motion for the hero clip.
   var hv=document.getElementById('hero-video');
+  (function(){var wide=window.matchMedia('(min-width: 900px)').matches;
+    hv.poster=wide?'hero-poster-wide.jpg':'hero-poster.jpg';hv.src=wide?'hero-wide.mp4':'hero.mp4';
+    var pr=hv.play&&hv.play();if(pr&&pr.catch)pr.catch(function(){});})();
   if(hv&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause();}
 
   // Scroll progress bar.
